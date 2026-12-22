@@ -39,7 +39,7 @@ Chaque choix d'architecture du **StarterPro** résulte d'un arbitrage explicite 
 
 | Besoin opérationnel | Contrainte / Compromis d'ingénierie | Solution retenue dans `AKUINO/StarterPro` |
 | :--- | :--- | :--- |
-| **1. Pasteurisation hygiénique sans régulation complexe** | Les pompes volumétriques/péristaltiques et les automates PID coûtent cher et tombent en panne. La mousse générée par la pression et le barattage complique l'ensachage. | **Écoulement gravitaire** depuis un bidon tampon situé à 3–5 m de hauteur (0,4 bar constant) : débit calme et laminaire de 120 à 165 L/h, sans mousse ni régulation électronique. |
+| **1. Pasteurisation hygiénique sans régulation complexe** | Les pompes volumétriques/péristaltiques et les automates PID coûtent cher et tombent en panne. La mousse générée par la pression et le barattage complique l'ensachage. | **Écoulement gravitaire** depuis un bidon tampon situé à 3–5 m de hauteur (0,4 bar constant) : débit calme et laminaire de 120 à 180 L/h, sans mousse ni régulation électronique. |
 | **2. Efficacité énergétique et coût d'exploitation (OPEX)** | Chauffer 100 L de lait en cuve consomme beaucoup d'énergie (gaz ou électricité). Le lait sort chaud et doit être refroidi rapidement. | **Échangeur coaxial « tube dans un tube » (25 m)** : tube inox continu sans soudure interne (Ø 12,5 mm ext., ép. 0,5 mm) inséré dans une gaine PEX-A (26 x 20 mm) cintré en serpentin. Consommation réduite à **< 2 kWh / 100 L**. |
 | **3. Tenue mécanique et encrassement du tube de maintien** | Immerger le tube de maintien en LLDPE dans le bain-marie à 85 °C inverse le gradient thermique (précipitation de la lactoglobuline) et ramollit le plastique. | **Tube de maintien (15 s) en « zone sèche » isolée** hors de la cuve de chauffe, permettant un maintien thermique propre en utilisant du **Parker Liquifit / LLDPE** résistant jusqu'à 95 °C. |
 | **4. Nettoyage en place (NEP) sans « boîte noire »** | La basse pression en production (laminaire) ne permet pas de décoller le biofilm. Le chlore corrode l'inox 304 par piqûres. | **Boucle NEP dédiée** avec une pompe centrifuge inox (non régulée, flux turbulent à ~75 cm/s, inversion de flux possible 15 min / 15 min) + exclusion stricte du chlore. |
@@ -74,7 +74,7 @@ flowchart LR
         VALVE --> PACK
     end
 
-    BIDON ==>|"120 à 165 L/h"| ECH_EXT
+    BIDON ==>|"120 à 180 L/h"| ECH_EXT
     ECH_EXT ==> CUVE
     CHAMBR ==> ECH_INT
     ECH_INT ==> VALVE
@@ -108,7 +108,7 @@ Pour permettre à la fois une documentation pédagogique sur GitHub et des calcu
 ## 5. Protocole d'Exploitation Rapide
 
 1. **Préchauffage et amorçage :** Faire circuler de l'eau claire via la pompe centrifuge jusqu'à ce que la cuve de chauffe atteigne +5 °C au-dessus de la consigne de pasteurisation (ex. 80 °C pour une cible à 75 °C).
-2. **Passage en production (gravité) :** Basculer sur le circuit régulé alimenté par le bidon en hauteur (3–5 m / 0,4 bar). Le lait entre en continu (120 à 165 L/h) et ressort refroidi (environ 10 °C au-dessus de sa température d'entrée).
+2. **Passage en production (gravité) :** Basculer sur le circuit régulé alimenté par le bidon en hauteur (3–5 m / 0,4 bar). Le lait entre en continu (120 à 180 L/h) et ressort refroidi (environ 10 °C au-dessus de sa température d'entrée).
 3. **Surveillance :** Vérifier la température de sortie du serpentin. Si la température chute (alarme / lampe rouge), ouvrir manuellement la vanne de rejet et réduire le débit.
 4. **Pousse à l'eau et vidange :** En fin de lot, pousser le lait restant à l'eau et utiliser les évents et vannes de vidange pour récupérer le produit pasteurisé séparément du lait non traité.
 5. **Nettoyage En Place (NEP) :**
@@ -120,7 +120,7 @@ Pour permettre à la fois une documentation pédagogique sur GitHub et des calcu
 
 ## 6. Paternité, Licences Open-Source et Avis de Marque
 
-- **Architecture matérielle :** Pasteurisateur en circuit continu *StarterPro* (120–165 L/h)
+- **Architecture matérielle :** Pasteurisateur en circuit continu *StarterPro* (120–180 L/h)
 - **Conception initiale & paternité :** Christophe Dupriez — **AKUINO** ([https://www.akuino.net](https://www.akuino.net))
 - **Licence matérielle (plans, nomenclature) :** [CERN-OHL-S v2](https://ohwr.org/cern_ohl_s_v2.txt) (*CERN Open Hardware Licence — Strongly Reciprocal*)
 - **Licence documentaire (guides, manuels, simulateur et schémas) :** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) (*Creative Commons Attribution — Partage à l'Identique 4.0 International*)
