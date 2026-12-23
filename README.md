@@ -51,7 +51,7 @@ Chaque choix d'architecture du **StarterPro** résulte d'un arbitrage explicite 
 ```mermaid
 flowchart LR
     subgraph PREP ["1. Alimentation Gravitaire"]
-        BIDON["Bidon tampon en hauteur\n(3 à 5 m / 0,4 bar)\nLait cru (4 °C ou 30 °C)"]
+        BIDON["Bidon tampon en hauteur\n(3 à 5 m / ~0,4 bar)\nLait cru (4 °C ou 30 °C)"]
     end
 
     subgraph RECUP_F ["2. Récupération (Côté Froid)"]
@@ -98,7 +98,8 @@ flowchart LR
 Pour permettre à la fois une documentation pédagogique sur GitHub et des calculs hydrauliques/thermiques automatisés :
 
 - **`README.md`** : Présentation générale du StarterPro, architecture et protocoles.
-- **`CIRCUIT.md`** : Description détaillée tronçon par tronçon (`T1` à `T6`), nomenclature des pièces et notes d'assemblage.
+- **`docs/CIRCUIT.md`** : Description détaillée tronçon par tronçon (`T1` à `T6`), nomenclature des pièces et notes d'assemblage.
+- **`docs/PROTOCOLE_NEP.md`** : Protocole de nettoyage et de désinfection.
 - **`circuit.csv` / `circuit.yaml`** : Données paramétriques (longueurs, diamètres int./ext., matériaux, hauteurs, isolation) servant de source unique de vérité pour les calculs.
 - **`schema_circuit.drawio.svg`** : Schéma P&ID vectoriel et modifiable dans Draw.io.
 - **`calculs/`** : Scripts / Notebooks Python (pertes de charge, transferts thermiques, encrassement et temps de séjour).
